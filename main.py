@@ -1,21 +1,16 @@
-"""The elevator, stopped between floors, explains the button."""
+"""Elevator excuse — one-line entry."""
 
-from pathlib import Path
-
-# Pressed again, connected to nothing, working as intended.
-EXCUSE = (
-    "Close-door button pressed again. I don't even connect "
-    "that button to anything. It's therapy for you."
-)
-CAP = 160
+# The elevator knows the button does nothing. It lets you press anyway.
+ENTRY = "Close-door button pressed again. I don't even connect that button to anything. It's therapy for you."
 
 
-def stop() -> None:
-    assert 1 <= len(EXCUSE) <= CAP, len(EXCUSE)
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(EXCUSE + "\n", encoding="utf-8")
+def main() -> None:
+    assert ENTRY.strip(), "entry must not be blank"
+    assert len(ENTRY.split()) <= 20, "entry must stay within the 20-word limit"
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    stop()
+    main()
